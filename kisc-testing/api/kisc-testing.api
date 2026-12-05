@@ -1,0 +1,62 @@
+public final class com/davils/kisc/testing/FakeDiscord : com/davils/kisc/core/DiscordTransport {
+	public static final field Companion Lcom/davils/kisc/testing/FakeDiscord$Companion;
+	public fun <init> (Lkotlinx/coroutines/CoroutineScope;Lcom/davils/kisc/core/user/DiscordUser;Lcom/davils/konnect/ipc/core/address/IpcAddress;)V
+	public synthetic fun <init> (Lkotlinx/coroutines/CoroutineScope;Lcom/davils/kisc/core/user/DiscordUser;Lcom/davils/konnect/ipc/core/address/IpcAddress;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun connector (Lcom/davils/konnect/ipc/core/address/IpcAddress;)Lcom/davils/konnect/ipc/client/IpcConnector;
+	public final fun disconnect ()V
+	public final fun getAcceptedUsers ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun getActivity ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun getConnections ()I
+	public final fun getEndpoint ()Lcom/davils/konnect/ipc/core/address/IpcAddress;
+	public final fun getPongs ()I
+	public final fun getRejectedUsers ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun getSubscriptions ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun getUpdates ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun getUser ()Lcom/davils/kisc/core/user/DiscordUser;
+	public final fun goOffline ()V
+	public final fun goOnline ()V
+	public final fun ignoreCommands ()V
+	public final fun ignoreHandshakes ()V
+	public final fun isConnected ()Z
+	public final fun join (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun ping (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun ping$default (Lcom/davils/kisc/testing/FakeDiscord;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun refuseHandshakes (ILjava/lang/String;)V
+	public final fun rejectNextCommand (Lcom/davils/kisc/core/outcome/DiscordError;)V
+	public final fun requestToJoin (Lcom/davils/kisc/core/user/DiscordUser;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun sendRaw (ILjava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun serve (Lcom/davils/konnect/ipc/core/connection/IpcConnection;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun spectate (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/testing/FakeDiscord$Companion {
+	public final fun getDEFAULT_ENDPOINT ()Lcom/davils/konnect/ipc/core/address/IpcAddress;
+	public final fun getDEFAULT_USER ()Lcom/davils/kisc/core/user/DiscordUser;
+}
+
+public final class com/davils/kisc/testing/RecordingPresence : com/davils/kisc/core/DiscordPresence {
+	public static final field BUFFER I
+	public fun <init> ()V
+	public fun <init> (Lcom/davils/kisc/core/outcome/UpdateResult;Lcom/davils/kisc/core/outcome/ReplyResult;Lcom/davils/kollect/core/health/Health;)V
+	public synthetic fun <init> (Lcom/davils/kisc/core/outcome/UpdateResult;Lcom/davils/kisc/core/outcome/ReplyResult;Lcom/davils/kollect/core/health/Health;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun check (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun clear (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getAcceptedUsers ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun getActivity ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun getInteractions ()Lkotlinx/coroutines/flow/Flow;
+	public final fun getRejectedUsers ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun getStarts ()I
+	public fun getState ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun getUpdates ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun isClosed ()Z
+	public final fun join (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun report (Lcom/davils/kisc/core/connection/ConnectionState;)V
+	public final fun requestToJoin (Lcom/davils/kisc/core/user/DiscordUser;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun show (Lcom/davils/kisc/core/activity/Activity;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun spectate (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun start ()V
+	public fun toString ()Ljava/lang/String;
+}
+
