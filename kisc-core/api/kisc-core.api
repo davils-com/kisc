@@ -1,0 +1,815 @@
+public final class com/davils/kisc/core/ApplicationId {
+	public static final field Companion Lcom/davils/kisc/core/ApplicationId$Companion;
+	public static final field MAX_DIGITS I
+	public static final field MIN_DIGITS I
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/davils/kisc/core/ApplicationId;
+	public static fun constructor-impl (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public static final fun isValid-impl (Ljava/lang/String;)Z
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/ApplicationId$Companion {
+}
+
+public abstract interface com/davils/kisc/core/DiscordPresence : com/davils/kollect/core/health/HealthIndicator {
+	public abstract fun clear (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getActivity ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getInteractions ()Lkotlinx/coroutines/flow/Flow;
+	public abstract fun getState ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun show (Lcom/davils/kisc/core/activity/Activity;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun start ()V
+}
+
+public abstract interface com/davils/kisc/core/DiscordTransport {
+	public abstract fun connector (Lcom/davils/konnect/ipc/core/address/IpcAddress;)Lcom/davils/konnect/ipc/client/IpcConnector;
+}
+
+public final class com/davils/kisc/core/Limits {
+	public static final field DEFAULT_MAX_FRAME_SIZE I
+	public static final field INSTANCE Lcom/davils/kisc/core/Limits;
+	public static final field MAX_BUTTONS I
+	public static final field MAX_BUTTON_LABEL_LENGTH I
+	public static final field MAX_BUTTON_URL_LENGTH I
+	public static final field MAX_ENDPOINTS I
+	public static final field MAX_ENDPOINT_INDEX I
+	public static final field MAX_FRAME_SIZE I
+	public static final field MAX_IDENTIFIER_LENGTH I
+	public static final field MAX_IMAGE_KEY_LENGTH I
+	public static final field MAX_INTERACTION_CAPACITY I
+	public static final field MAX_NAME_LENGTH I
+	public static final field MAX_TEXT_LENGTH I
+	public static final field MAX_URL_LENGTH I
+	public static final field MIN_FRAME_SIZE I
+	public static final field MIN_TEXT_LENGTH I
+	public final fun getMAX_UPDATE_PERIOD-UwyO8pc ()J
+}
+
+public final class com/davils/kisc/core/PresenceBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public static final field Companion Lcom/davils/kisc/core/PresenceBuilder$Companion;
+	public static final field DEFAULT_INTERACTION_CAPACITY I
+	public static final field DEFAULT_NAME Ljava/lang/String;
+	public static final field DEFAULT_REJECTION_THRESHOLD I
+	public static final field DEFAULT_UPDATE_LIMIT I
+	protected fun assemble ()Lcom/davils/kisc/core/PresenceConfiguration;
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun discovery (Lkotlin/jvm/functions/Function1;)V
+	public final fun getApplication-G8XXxV0 ()Ljava/lang/String;
+	public final fun getConnectTimeout-UwyO8pc ()J
+	public final fun getDiscovery ()Lcom/davils/kisc/core/discovery/Discovery;
+	public final fun getEntropy ()Lcom/davils/kore/core/random/Entropy;
+	public final fun getEvents ()Lcom/davils/konfetti/core/EventBus;
+	public final fun getHandshakeTimeout-UwyO8pc ()J
+	public final fun getInteractionCapacity ()I
+	public final fun getInteractions ()Ljava/util/Set;
+	public final fun getLogger ()Lcom/davils/kheck/api/Logger;
+	public final fun getMaxFrameSize ()I
+	public final fun getMeters ()Lcom/davils/kollect/core/MeterRegistry;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getNonces ()Lcom/davils/kore/core/identity/generator/UuidGenerator;
+	public final fun getProcessId ()J
+	public final fun getReconnect ()Lcom/davils/kisc/core/reconnect/Reconnect;
+	public final fun getRejectionThreshold ()I
+	public final fun getResponseTimeout-UwyO8pc ()J
+	protected fun getSubject ()Ljava/lang/String;
+	public final fun getTimeSource ()Lkotlin/time/TimeSource$WithComparableMarks;
+	public final fun getTracer ()Lcom/davils/kollect/core/trace/Tracer;
+	public final fun getTransport ()Lcom/davils/kisc/core/DiscordTransport;
+	public final fun getUpdateLimit ()I
+	public final fun getUpdatePeriod-UwyO8pc ()J
+	public final fun isClearedOnClose ()Z
+	public final fun reconnect (Lkotlin/jvm/functions/Function1;)V
+	public final fun setApplication-S6ih8i0 (Ljava/lang/String;)V
+	public final fun setClearedOnClose (Z)V
+	public final fun setConnectTimeout-LRDsOJo (J)V
+	public final fun setDiscovery (Lcom/davils/kisc/core/discovery/Discovery;)V
+	public final fun setEntropy (Lcom/davils/kore/core/random/Entropy;)V
+	public final fun setEvents (Lcom/davils/konfetti/core/EventBus;)V
+	public final fun setHandshakeTimeout-LRDsOJo (J)V
+	public final fun setInteractionCapacity (I)V
+	public final fun setInteractions (Ljava/util/Set;)V
+	public final fun setLogger (Lcom/davils/kheck/api/Logger;)V
+	public final fun setMaxFrameSize (I)V
+	public final fun setMeters (Lcom/davils/kollect/core/MeterRegistry;)V
+	public final fun setName (Ljava/lang/String;)V
+	public final fun setNonces (Lcom/davils/kore/core/identity/generator/UuidGenerator;)V
+	public final fun setProcessId (J)V
+	public final fun setReconnect (Lcom/davils/kisc/core/reconnect/Reconnect;)V
+	public final fun setRejectionThreshold (I)V
+	public final fun setResponseTimeout-LRDsOJo (J)V
+	public final fun setTimeSource (Lkotlin/time/TimeSource$WithComparableMarks;)V
+	public final fun setTracer (Lcom/davils/kollect/core/trace/Tracer;)V
+	public final fun setTransport (Lcom/davils/kisc/core/DiscordTransport;)V
+	public final fun setUpdateLimit (I)V
+	public final fun setUpdatePeriod-LRDsOJo (J)V
+}
+
+public final class com/davils/kisc/core/PresenceBuilder$Companion {
+	public final fun getDEFAULT_CONNECT_TIMEOUT-UwyO8pc ()J
+	public final fun getDEFAULT_HANDSHAKE_TIMEOUT-UwyO8pc ()J
+	public final fun getDEFAULT_RESPONSE_TIMEOUT-UwyO8pc ()J
+	public final fun getDEFAULT_UPDATE_PERIOD-UwyO8pc ()J
+}
+
+public final class com/davils/kisc/core/PresenceConfiguration : com/davils/kore/core/validation/Validatable {
+	public static final field Companion Lcom/davils/kisc/core/PresenceConfiguration$Companion;
+	public static final field LIMITER_PREFIX Ljava/lang/String;
+	public final fun getApplication-iTQXRcU ()Ljava/lang/String;
+	public final fun getConnectTimeout-UwyO8pc ()J
+	public final fun getDiscovery ()Lcom/davils/kisc/core/discovery/Discovery;
+	public final fun getEntropy ()Lcom/davils/kore/core/random/Entropy;
+	public final fun getEvents ()Lcom/davils/konfetti/core/EventBus;
+	public final fun getHandshakeTimeout-UwyO8pc ()J
+	public final fun getInteractionCapacity ()I
+	public final fun getInteractions ()Ljava/util/Set;
+	public final fun getLogger ()Lcom/davils/kheck/api/Logger;
+	public final fun getMaxFrameSize ()I
+	public final fun getMeters ()Lcom/davils/kollect/core/MeterRegistry;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getNonces ()Lcom/davils/kore/core/identity/generator/UuidGenerator;
+	public final fun getProcessId ()J
+	public final fun getReconnect ()Lcom/davils/kisc/core/reconnect/Reconnect;
+	public final fun getRejectionThreshold ()I
+	public final fun getResponseTimeout-UwyO8pc ()J
+	public final fun getTimeSource ()Lkotlin/time/TimeSource$WithComparableMarks;
+	public final fun getTracer ()Lcom/davils/kollect/core/trace/Tracer;
+	public final fun getTransport ()Lcom/davils/kisc/core/DiscordTransport;
+	public final fun getUpdateLimit ()I
+	public final fun getUpdatePeriod-UwyO8pc ()J
+	public final fun isClearedOnClose ()Z
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public abstract class com/davils/kisc/core/PresenceEvent : com/davils/konfetti/core/Event {
+	public static final field Companion Lcom/davils/kisc/core/PresenceEvent$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getPresence ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/PresenceEvent$Companion {
+	public final fun getTOPIC ()Lcom/davils/konfetti/core/TopicKey;
+}
+
+public final class com/davils/kisc/core/PresenceEvent$Connected : com/davils/kisc/core/PresenceEvent {
+	public fun <init> (Ljava/lang/String;Lcom/davils/kisc/core/user/DiscordUser;Lcom/davils/konnect/ipc/core/address/IpcAddress;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEndpoint ()Lcom/davils/konnect/ipc/core/address/IpcAddress;
+	public final fun getUser ()Lcom/davils/kisc/core/user/DiscordUser;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/PresenceEvent$Disconnected : com/davils/kisc/core/PresenceEvent {
+	public fun <init> (Ljava/lang/String;Lcom/davils/kisc/core/connection/DiscordFailure;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFailure ()Lcom/davils/kisc/core/connection/DiscordFailure;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/PresenceEvent$InteractionReceived : com/davils/kisc/core/PresenceEvent {
+	public fun <init> (Ljava/lang/String;Lcom/davils/kisc/core/interaction/Interaction;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getInteraction ()Lcom/davils/kisc/core/interaction/Interaction;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/PresenceEvent$Stopped : com/davils/kisc/core/PresenceEvent {
+	public fun <init> (Ljava/lang/String;Lcom/davils/kisc/core/connection/DiscordFailure;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFailure ()Lcom/davils/kisc/core/connection/DiscordFailure;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/PresenceEvent$UpdateApplied : com/davils/kisc/core/PresenceEvent {
+	public fun <init> (Ljava/lang/String;Lcom/davils/kisc/core/activity/Activity;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActivity ()Lcom/davils/kisc/core/activity/Activity;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/PresenceEvent$UpdateRejected : com/davils/kisc/core/PresenceEvent {
+	public fun <init> (Ljava/lang/String;Lcom/davils/kisc/core/activity/Activity;Lcom/davils/kisc/core/outcome/DiscordError;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActivity ()Lcom/davils/kisc/core/activity/Activity;
+	public final fun getError ()Lcom/davils/kisc/core/outcome/DiscordError;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/PresenceViolationCodes {
+	public static final field INSTANCE Lcom/davils/kisc/core/PresenceViolationCodes;
+	public final fun getINVALID_APPLICATION-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_ATTEMPTS-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_CAPACITY-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_FRAME_SIZE-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_INDICES-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_NAME-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_PROCESS_ID-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_STABLE_AFTER-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_TIMEOUT-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_UPDATE_LIMIT-J_S2PC0 ()Ljava/lang/String;
+	public final fun getNOTHING_TO_DISCOVER-J_S2PC0 ()Ljava/lang/String;
+	public final fun getTOO_MANY_ENDPOINTS-J_S2PC0 ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/PresencesKt {
+	public static final fun discordPresence (Lkotlinx/coroutines/CoroutineScope;Lkotlinx/coroutines/CoroutineDispatcher;Lkotlin/jvm/functions/Function1;)Lcom/davils/kisc/core/DiscordPresence;
+}
+
+public final class com/davils/kisc/core/activity/ActivitiesKt {
+	public static final fun activity (Lkotlin/jvm/functions/Function1;)Lcom/davils/kisc/core/activity/Activity;
+}
+
+public final class com/davils/kisc/core/activity/Activity : com/davils/kore/core/validation/Validatable, com/davils/kore/core/architecture/domain/DomainModel {
+	public final fun edit (Lkotlin/jvm/functions/Function1;)Lcom/davils/kisc/core/activity/Activity;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getButtons ()Ljava/util/List;
+	public final fun getDetails ()Ljava/lang/String;
+	public final fun getDetailsUrl ()Ljava/lang/String;
+	public final fun getLargeImage ()Lcom/davils/kisc/core/activity/Image;
+	public final fun getParty ()Lcom/davils/kisc/core/activity/Party;
+	public final fun getSecrets ()Lcom/davils/kisc/core/activity/Secrets;
+	public final fun getSmallImage ()Lcom/davils/kisc/core/activity/Image;
+	public final fun getState ()Ljava/lang/String;
+	public final fun getStateUrl ()Ljava/lang/String;
+	public final fun getStatusDisplay ()Lcom/davils/kisc/core/activity/StatusDisplay;
+	public final fun getTimestamps ()Lcom/davils/kisc/core/activity/Timestamps;
+	public final fun getType ()Lcom/davils/kisc/core/activity/ActivityType;
+	public fun hashCode ()I
+	public final fun isInstance ()Z
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/kisc/core/activity/ActivityType : java/lang/Enum {
+	public static final field Competing Lcom/davils/kisc/core/activity/ActivityType;
+	public static final field Listening Lcom/davils/kisc/core/activity/ActivityType;
+	public static final field Playing Lcom/davils/kisc/core/activity/ActivityType;
+	public static final field Watching Lcom/davils/kisc/core/activity/ActivityType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/kisc/core/activity/ActivityType;
+	public static fun values ()[Lcom/davils/kisc/core/activity/ActivityType;
+}
+
+public final class com/davils/kisc/core/activity/ActivityViolationCodes {
+	public static final field INSTANCE Lcom/davils/kisc/core/activity/ActivityViolationCodes;
+	public final fun getBUTTONS_WITH_SECRETS-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_BUTTON_LABEL-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_IMAGE_KEY-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_PARTY_ID-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_PARTY_SIZE-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_SECRET-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_TEXT-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_TIMESTAMPS-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_URL-J_S2PC0 ()Ljava/lang/String;
+	public final fun getTOO_MANY_BUTTONS-J_S2PC0 ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/activity/Button {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/activity/Image {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKey ()Ljava/lang/String;
+	public final fun getText ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/activity/Party {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Lcom/davils/kisc/core/activity/PartySize;)V
+	public synthetic fun <init> (Ljava/lang/String;Lcom/davils/kisc/core/activity/PartySize;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getSize ()Lcom/davils/kisc/core/activity/PartySize;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/activity/PartySize {
+	public fun <init> (II)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCurrent ()I
+	public final fun getMax ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/activity/Secrets {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getJoin ()Ljava/lang/String;
+	public final fun getMatch ()Ljava/lang/String;
+	public final fun getSpectate ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/activity/StatusDisplay : java/lang/Enum {
+	public static final field Details Lcom/davils/kisc/core/activity/StatusDisplay;
+	public static final field Name Lcom/davils/kisc/core/activity/StatusDisplay;
+	public static final field State Lcom/davils/kisc/core/activity/StatusDisplay;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/kisc/core/activity/StatusDisplay;
+	public static fun values ()[Lcom/davils/kisc/core/activity/StatusDisplay;
+}
+
+public final class com/davils/kisc/core/activity/Timestamps {
+	public fun <init> ()V
+	public fun <init> (Lkotlin/time/Instant;Lkotlin/time/Instant;)V
+	public synthetic fun <init> (Lkotlin/time/Instant;Lkotlin/time/Instant;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEnd ()Lkotlin/time/Instant;
+	public final fun getStart ()Lkotlin/time/Instant;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/activity/builder/ActivityBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public static final field SUBJECT Ljava/lang/String;
+	protected fun assemble ()Lcom/davils/kisc/core/activity/Activity;
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun button (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun getButtons ()Ljava/util/List;
+	public final fun getDetails ()Ljava/lang/String;
+	public final fun getDetailsUrl ()Ljava/lang/String;
+	public final fun getLargeImage ()Lcom/davils/kisc/core/activity/Image;
+	public final fun getParty ()Lcom/davils/kisc/core/activity/Party;
+	public final fun getSecrets ()Lcom/davils/kisc/core/activity/Secrets;
+	public final fun getSmallImage ()Lcom/davils/kisc/core/activity/Image;
+	public final fun getState ()Ljava/lang/String;
+	public final fun getStateUrl ()Ljava/lang/String;
+	public final fun getStatusDisplay ()Lcom/davils/kisc/core/activity/StatusDisplay;
+	protected fun getSubject ()Ljava/lang/String;
+	public final fun getTimestamps ()Lcom/davils/kisc/core/activity/Timestamps;
+	public final fun getType ()Lcom/davils/kisc/core/activity/ActivityType;
+	public final fun isInstance ()Z
+	public final fun largeImage (Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
+	public static synthetic fun largeImage$default (Lcom/davils/kisc/core/activity/builder/ActivityBuilder;Ljava/lang/String;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
+	public final fun party (Lkotlin/jvm/functions/Function1;)V
+	public final fun secrets (Lkotlin/jvm/functions/Function1;)V
+	public final fun setButtons (Ljava/util/List;)V
+	public final fun setDetails (Ljava/lang/String;)V
+	public final fun setDetailsUrl (Ljava/lang/String;)V
+	public final fun setInstance (Z)V
+	public final fun setLargeImage (Lcom/davils/kisc/core/activity/Image;)V
+	public final fun setParty (Lcom/davils/kisc/core/activity/Party;)V
+	public final fun setSecrets (Lcom/davils/kisc/core/activity/Secrets;)V
+	public final fun setSmallImage (Lcom/davils/kisc/core/activity/Image;)V
+	public final fun setState (Ljava/lang/String;)V
+	public final fun setStateUrl (Ljava/lang/String;)V
+	public final fun setStatusDisplay (Lcom/davils/kisc/core/activity/StatusDisplay;)V
+	public final fun setTimestamps (Lcom/davils/kisc/core/activity/Timestamps;)V
+	public final fun setType (Lcom/davils/kisc/core/activity/ActivityType;)V
+	public final fun smallImage (Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
+	public static synthetic fun smallImage$default (Lcom/davils/kisc/core/activity/builder/ActivityBuilder;Ljava/lang/String;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
+	public final fun timestamps (Lkotlin/jvm/functions/Function1;)V
+}
+
+public final class com/davils/kisc/core/activity/builder/ImageBuilder {
+	public final fun getText ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public final fun setText (Ljava/lang/String;)V
+	public final fun setUrl (Ljava/lang/String;)V
+}
+
+public final class com/davils/kisc/core/activity/builder/PartyBuilder {
+	public final fun getId ()Ljava/lang/String;
+	public final fun getSize ()Lcom/davils/kisc/core/activity/PartySize;
+	public final fun setId (Ljava/lang/String;)V
+	public final fun setSize (Lcom/davils/kisc/core/activity/PartySize;)V
+	public final fun size (II)V
+}
+
+public final class com/davils/kisc/core/activity/builder/SecretsBuilder {
+	public final fun getJoin ()Ljava/lang/String;
+	public final fun getMatch ()Ljava/lang/String;
+	public final fun getSpectate ()Ljava/lang/String;
+	public final fun setJoin (Ljava/lang/String;)V
+	public final fun setMatch (Ljava/lang/String;)V
+	public final fun setSpectate (Ljava/lang/String;)V
+}
+
+public final class com/davils/kisc/core/activity/builder/TimestampsBuilder {
+	public final fun getEnd ()Lkotlin/time/Instant;
+	public final fun getStart ()Lkotlin/time/Instant;
+	public final fun setEnd (Lkotlin/time/Instant;)V
+	public final fun setStart (Lkotlin/time/Instant;)V
+}
+
+public final class com/davils/kisc/core/connection/ConnectionPhase : java/lang/Enum {
+	public static final field Closed Lcom/davils/kisc/core/connection/ConnectionPhase;
+	public static final field Connected Lcom/davils/kisc/core/connection/ConnectionPhase;
+	public static final field Connecting Lcom/davils/kisc/core/connection/ConnectionPhase;
+	public static final field Idle Lcom/davils/kisc/core/connection/ConnectionPhase;
+	public static final field Stopped Lcom/davils/kisc/core/connection/ConnectionPhase;
+	public static final field Waiting Lcom/davils/kisc/core/connection/ConnectionPhase;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/kisc/core/connection/ConnectionPhase;
+	public static fun values ()[Lcom/davils/kisc/core/connection/ConnectionPhase;
+}
+
+public abstract interface com/davils/kisc/core/connection/ConnectionState {
+	public abstract fun getPhase ()Lcom/davils/kisc/core/connection/ConnectionPhase;
+}
+
+public final class com/davils/kisc/core/connection/ConnectionState$Closed : com/davils/kisc/core/connection/ConnectionState {
+	public static final field INSTANCE Lcom/davils/kisc/core/connection/ConnectionState$Closed;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getPhase ()Lcom/davils/kisc/core/connection/ConnectionPhase;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/connection/ConnectionState$Connected : com/davils/kisc/core/connection/ConnectionState {
+	public fun <init> (Lcom/davils/kisc/core/user/DiscordUser;Lcom/davils/konnect/ipc/core/address/IpcAddress;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEndpoint ()Lcom/davils/konnect/ipc/core/address/IpcAddress;
+	public fun getPhase ()Lcom/davils/kisc/core/connection/ConnectionPhase;
+	public final fun getUser ()Lcom/davils/kisc/core/user/DiscordUser;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/connection/ConnectionState$Connecting : com/davils/kisc/core/connection/ConnectionState {
+	public fun <init> (I)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAttempt ()I
+	public fun getPhase ()Lcom/davils/kisc/core/connection/ConnectionPhase;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/connection/ConnectionState$Idle : com/davils/kisc/core/connection/ConnectionState {
+	public static final field INSTANCE Lcom/davils/kisc/core/connection/ConnectionState$Idle;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getPhase ()Lcom/davils/kisc/core/connection/ConnectionPhase;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/connection/ConnectionState$Stopped : com/davils/kisc/core/connection/ConnectionState {
+	public fun <init> (Lcom/davils/kisc/core/connection/DiscordFailure;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFailure ()Lcom/davils/kisc/core/connection/DiscordFailure;
+	public fun getPhase ()Lcom/davils/kisc/core/connection/ConnectionPhase;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/connection/ConnectionState$Waiting : com/davils/kisc/core/connection/ConnectionState {
+	public synthetic fun <init> (IJLcom/davils/kisc/core/connection/DiscordFailure;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAttempt ()I
+	public final fun getFailure ()Lcom/davils/kisc/core/connection/DiscordFailure;
+	public fun getPhase ()Lcom/davils/kisc/core/connection/ConnectionPhase;
+	public final fun getRetryIn-UwyO8pc ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface com/davils/kisc/core/connection/DiscordFailure {
+	public abstract fun isPermanent ()Z
+}
+
+public final class com/davils/kisc/core/connection/DiscordFailure$AccessDenied : com/davils/kisc/core/connection/DiscordFailure {
+	public static final field INSTANCE Lcom/davils/kisc/core/connection/DiscordFailure$AccessDenied;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun isPermanent ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/connection/DiscordFailure$ConnectionLost : com/davils/kisc/core/connection/DiscordFailure {
+	public static final field INSTANCE Lcom/davils/kisc/core/connection/DiscordFailure$ConnectionLost;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun isPermanent ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/connection/DiscordFailure$Failed : com/davils/kisc/core/connection/DiscordFailure {
+	public fun <init> (Lcom/davils/konnect/ipc/core/connection/IpcSystemError;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Lcom/davils/konnect/ipc/core/connection/IpcSystemError;
+	public fun hashCode ()I
+	public fun isPermanent ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/connection/DiscordFailure$NotRunning : com/davils/kisc/core/connection/DiscordFailure {
+	public static final field INSTANCE Lcom/davils/kisc/core/connection/DiscordFailure$NotRunning;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun isPermanent ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/connection/DiscordFailure$ProtocolViolation : com/davils/kisc/core/connection/DiscordFailure {
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun isPermanent ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/connection/DiscordFailure$Rejected : com/davils/kisc/core/connection/DiscordFailure {
+	public static final field Companion Lcom/davils/kisc/core/connection/DiscordFailure$Rejected$Companion;
+	public static final field INVALID_CLIENT_ID I
+	public static final field INVALID_ENCODING I
+	public static final field INVALID_ORIGIN I
+	public static final field INVALID_VERSION I
+	public static final field RATE_LIMITED I
+	public static final field TOKEN_REVOKED I
+	public fun <init> (ILjava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode ()I
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun isPermanent ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/connection/DiscordFailure$Rejected$Companion {
+	public final fun getPERMANENT_CODES ()Ljava/util/Set;
+}
+
+public final class com/davils/kisc/core/connection/DiscordFailure$TimedOut : com/davils/kisc/core/connection/DiscordFailure {
+	public static final field INSTANCE Lcom/davils/kisc/core/connection/DiscordFailure$TimedOut;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun isPermanent ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/connection/DiscordFailure$Unavailable : com/davils/kisc/core/connection/DiscordFailure {
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun isPermanent ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/connection/DiscordFailure$Untrusted : com/davils/kisc/core/connection/DiscordFailure {
+	public fun <init> (Lcom/davils/konnect/ipc/core/access/IpcPeer;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPeer ()Lcom/davils/konnect/ipc/core/access/IpcPeer;
+	public fun hashCode ()I
+	public fun isPermanent ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/discovery/Discovery : com/davils/kore/core/validation/Validatable {
+	public final fun getEndpoints ()Ljava/util/List;
+	public final fun getEnvironment ()Lcom/davils/knot/environment/Environment;
+	public final fun getIndices ()Lkotlin/ranges/IntRange;
+	public final fun getOperatingSystem ()Lcom/davils/knot/platform/OperatingSystem;
+	public final fun isFlatpakEnabled ()Z
+	public final fun isSnapEnabled ()Z
+	public final fun isStandardEnabled ()Z
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/kisc/core/discovery/DiscoveryBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public static final field Companion Lcom/davils/kisc/core/discovery/DiscoveryBuilder$Companion;
+	protected fun assemble ()Lcom/davils/kisc/core/discovery/Discovery;
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun endpoint (Lcom/davils/konnect/ipc/core/address/IpcAddress;)V
+	public final fun getEnvironment ()Lcom/davils/knot/environment/Environment;
+	public final fun getIndices ()Lkotlin/ranges/IntRange;
+	public final fun getOperatingSystem ()Lcom/davils/knot/platform/OperatingSystem;
+	protected fun getSubject ()Ljava/lang/String;
+	public final fun isFlatpakEnabled ()Z
+	public final fun isSnapEnabled ()Z
+	public final fun isStandardEnabled ()Z
+	public final fun setEnvironment (Lcom/davils/knot/environment/Environment;)V
+	public final fun setFlatpakEnabled (Z)V
+	public final fun setIndices (Lkotlin/ranges/IntRange;)V
+	public final fun setOperatingSystem (Lcom/davils/knot/platform/OperatingSystem;)V
+	public final fun setSnapEnabled (Z)V
+	public final fun setStandardEnabled (Z)V
+}
+
+public final class com/davils/kisc/core/discovery/DiscoveryBuilder$Companion {
+	public final fun getDEFAULT_INDICES ()Lkotlin/ranges/IntRange;
+}
+
+public abstract interface com/davils/kisc/core/interaction/Interaction {
+	public abstract fun getKind ()Lcom/davils/kisc/core/interaction/InteractionKind;
+}
+
+public final class com/davils/kisc/core/interaction/Interaction$Join : com/davils/kisc/core/interaction/Interaction {
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getKind ()Lcom/davils/kisc/core/interaction/InteractionKind;
+	public final fun getSecret ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/interaction/Interaction$JoinRequest : com/davils/kisc/core/interaction/Interaction {
+	public fun <init> (Lcom/davils/kisc/core/user/DiscordUser;Lcom/davils/kisc/core/interaction/JoinResponder;)V
+	public final fun accept (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getKind ()Lcom/davils/kisc/core/interaction/InteractionKind;
+	public final fun getUser ()Lcom/davils/kisc/core/user/DiscordUser;
+	public fun hashCode ()I
+	public final fun reject (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/interaction/Interaction$Spectate : com/davils/kisc/core/interaction/Interaction {
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getKind ()Lcom/davils/kisc/core/interaction/InteractionKind;
+	public final fun getSecret ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/interaction/InteractionKind : java/lang/Enum {
+	public static final field Join Lcom/davils/kisc/core/interaction/InteractionKind;
+	public static final field JoinRequest Lcom/davils/kisc/core/interaction/InteractionKind;
+	public static final field Spectate Lcom/davils/kisc/core/interaction/InteractionKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/kisc/core/interaction/InteractionKind;
+	public static fun values ()[Lcom/davils/kisc/core/interaction/InteractionKind;
+}
+
+public final class com/davils/kisc/core/interaction/JoinAnswer : java/lang/Enum {
+	public static final field Accept Lcom/davils/kisc/core/interaction/JoinAnswer;
+	public static final field Reject Lcom/davils/kisc/core/interaction/JoinAnswer;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/kisc/core/interaction/JoinAnswer;
+	public static fun values ()[Lcom/davils/kisc/core/interaction/JoinAnswer;
+}
+
+public abstract interface com/davils/kisc/core/interaction/JoinResponder {
+	public abstract fun reply-Zm1YjQk (Ljava/lang/String;Lcom/davils/kisc/core/interaction/JoinAnswer;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/davils/kisc/core/outcome/DiscordError {
+	public fun <init> (ILjava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode ()I
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface com/davils/kisc/core/outcome/ReplyResult {
+}
+
+public final class com/davils/kisc/core/outcome/ReplyResult$Closed : com/davils/kisc/core/outcome/ReplyResult {
+	public static final field INSTANCE Lcom/davils/kisc/core/outcome/ReplyResult$Closed;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/outcome/ReplyResult$NotConnected : com/davils/kisc/core/outcome/ReplyResult {
+	public static final field INSTANCE Lcom/davils/kisc/core/outcome/ReplyResult$NotConnected;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/outcome/ReplyResult$Rejected : com/davils/kisc/core/outcome/ReplyResult {
+	public fun <init> (Lcom/davils/kisc/core/outcome/DiscordError;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Lcom/davils/kisc/core/outcome/DiscordError;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/outcome/ReplyResult$Sent : com/davils/kisc/core/outcome/ReplyResult {
+	public static final field INSTANCE Lcom/davils/kisc/core/outcome/ReplyResult$Sent;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface com/davils/kisc/core/outcome/UpdateResult {
+}
+
+public final class com/davils/kisc/core/outcome/UpdateResult$Applied : com/davils/kisc/core/outcome/UpdateResult {
+	public static final field INSTANCE Lcom/davils/kisc/core/outcome/UpdateResult$Applied;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/outcome/UpdateResult$Closed : com/davils/kisc/core/outcome/UpdateResult {
+	public static final field INSTANCE Lcom/davils/kisc/core/outcome/UpdateResult$Closed;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/outcome/UpdateResult$Deferred : com/davils/kisc/core/outcome/UpdateResult {
+	public static final field INSTANCE Lcom/davils/kisc/core/outcome/UpdateResult$Deferred;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/outcome/UpdateResult$Rejected : com/davils/kisc/core/outcome/UpdateResult {
+	public fun <init> (Lcom/davils/kisc/core/outcome/DiscordError;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Lcom/davils/kisc/core/outcome/DiscordError;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/outcome/UpdateResult$Superseded : com/davils/kisc/core/outcome/UpdateResult {
+	public static final field INSTANCE Lcom/davils/kisc/core/outcome/UpdateResult$Superseded;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/reconnect/Reconnect : com/davils/kore/core/validation/Validatable {
+	public static final field UNLIMITED Ljava/lang/String;
+	public final fun getBackoff ()Lcom/davils/kontinuity/core/backoff/Backoff;
+	public final fun getMaxAttempts ()Ljava/lang/Integer;
+	public final fun getRetryOn ()Lkotlin/jvm/functions/Function1;
+	public final fun getStableAfter-UwyO8pc ()J
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/kisc/core/reconnect/ReconnectBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public static final field Companion Lcom/davils/kisc/core/reconnect/ReconnectBuilder$Companion;
+	protected fun assemble ()Lcom/davils/kisc/core/reconnect/Reconnect;
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun getBackoff ()Lcom/davils/kontinuity/core/backoff/Backoff;
+	public final fun getMaxAttempts ()Ljava/lang/Integer;
+	public final fun getRetryOn ()Lkotlin/jvm/functions/Function1;
+	public final fun getStableAfter-UwyO8pc ()J
+	protected fun getSubject ()Ljava/lang/String;
+	public final fun setBackoff (Lcom/davils/kontinuity/core/backoff/Backoff;)V
+	public final fun setMaxAttempts (Ljava/lang/Integer;)V
+	public final fun setRetryOn (Lkotlin/jvm/functions/Function1;)V
+	public final fun setStableAfter-LRDsOJo (J)V
+}
+
+public final class com/davils/kisc/core/reconnect/ReconnectBuilder$Companion {
+	public final fun getDEFAULT_BACKOFF ()Lcom/davils/kontinuity/core/backoff/Backoff;
+	public final fun getDEFAULT_RETRY_ON ()Lkotlin/jvm/functions/Function1;
+	public final fun getDEFAULT_STABLE_AFTER-UwyO8pc ()J
+}
+
+public final class com/davils/kisc/core/user/DiscordUser : com/davils/kore/core/architecture/domain/DomainModel {
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAvatar ()Ljava/lang/String;
+	public final fun getGlobalName ()Ljava/lang/String;
+	public final fun getId-ZF2Wvac ()Ljava/lang/String;
+	public final fun getUsername ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kisc/core/user/DiscordUserId {
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/davils/kisc/core/user/DiscordUserId;
+	public static fun constructor-impl (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
