@@ -5,14 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## 1.0.0 - 2026-12-07
 
 The first version of kisc: the Discord Rich Presence library of Davils as an open source library under the Apache
-License 2.0, for Kotlin on the JVM, built with Kreate 5.6.3 on Kore 3.1.0, Konnect 1.2.1, kollect 1.3.0, konfetti
-1.2.1, kontinuity 1.4.0, Knot 2.1.0 and kheck 2.0.0 and published to `https://repo.davils.com`. The code comes from
-the Discord module of an internal Davils project and builds on the Davils libraries that replace its common modules:
-Konnect for the local connections, kontinuity for the backoff and the rate limiter, kollect for meters, spans and
-health, konfetti for events, Knot for the host and the environment and kheck for logging.
+License 2.0, for Kotlin on the JVM, built with Kreate 5.6.3 and Gradle 9.9.3 on Kore 3.1.0, Konnect 1.2.1, kollect
+1.3.0, konfetti 1.2.1, kontinuity 1.4.0, Knot 2.1.0 and kheck 2.0.0 and published to `https://repo.davils.com`. The code
+comes from the Discord module of an internal Davils project and builds on the Davils libraries that replace its common
+modules: Konnect for the local connections, kontinuity for the backoff and the rate limiter, kollect for meters, spans
+and health, konfetti for events, Knot for the host and the environment and kheck for logging.
 
 ### Added
 
