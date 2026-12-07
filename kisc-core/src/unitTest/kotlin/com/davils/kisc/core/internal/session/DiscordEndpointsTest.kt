@@ -18,7 +18,7 @@ package com.davils.kisc.core.internal.session
 
 import com.davils.kisc.core.discovery.DiscoveryBuilder
 import com.davils.kisc.core.internal.session.fixture.MapEnvironment
-import com.davils.kisc.core.internal.session.fixture.isUnixHost
+import com.davils.kisc.core.internal.session.fixture.isWindowsHost
 import com.davils.knot.platform.OperatingSystem
 import com.davils.konnect.ipc.core.address.IpcAddress
 import io.kotest.core.spec.style.FunSpec
@@ -27,7 +27,8 @@ import io.kotest.matchers.shouldBe
 import kotlin.io.path.Path
 
 private const val RUNTIME: String = "XDG_RUNTIME_DIR"
-private const val RUNTIME_DIR: String = "/run/user/1000"
+private val root: String = "C:".takeIf { isWindowsHost }.orEmpty()
+private val runtimeDir: String = "$root/run/user/1000"
 private const val TEMPORARY: String = "TMPDIR"
 private const val FALLBACK: String = "/tmp/discord-ipc-0"
 
@@ -44,7 +45,13 @@ private fun endpointsOf(
     return DiscordEndpoints(builder.build()).candidates()
 }
 
-private fun socket(path: String): IpcAddress = IpcAddress.UnixSocket(Path(path))
+private fun socketAt(path: String): IpcAddress? {
+    val candidate = Path(path)
+    if (!IpcAddress.UnixSocket.isValid(candidate)) return null
+    return IpcAddress.UnixSocket(candidate)
+}
+
+private fun sockets(vararg paths: String): List<IpcAddress> = paths.mapNotNull { path -> socketAt(path) }
 
 class DiscordEndpointsTest : FunSpec({
     context("windows") {
@@ -56,27 +63,27 @@ class DiscordEndpointsTest : FunSpec({
         }
     }
 
-    context("unix").config(enabledIf = { isUnixHost }) {
+    context("unix") {
         test("tries the runtime folder, its sandboxes, the temporary folders and /tmp") {
-            val variables = mapOf(RUNTIME to RUNTIME_DIR, TEMPORARY to "/var/tmp")
+            val variables = mapOf(RUNTIME to runtimeDir, TEMPORARY to "$root/var/tmp")
 
-            endpointsOf(OperatingSystem.Linux, variables) { indices = 0..0 } shouldContainExactly listOf(
-                socket("/run/user/1000/discord-ipc-0"),
-                socket("/run/user/1000/app/com.discordapp.Discord/discord-ipc-0"),
-                socket("/run/user/1000/snap.discord/discord-ipc-0"),
-                socket("/var/tmp/discord-ipc-0"),
-                socket(FALLBACK),
+            endpointsOf(OperatingSystem.Linux, variables) { indices = 0..0 } shouldContainExactly sockets(
+                "$runtimeDir/discord-ipc-0",
+                "$runtimeDir/app/com.discordapp.Discord/discord-ipc-0",
+                "$runtimeDir/snap.discord/discord-ipc-0",
+                "$root/var/tmp/discord-ipc-0",
+                FALLBACK,
             )
         }
 
         test("leaves out the sandboxes that are switched off") {
-            val variables = mapOf(RUNTIME to RUNTIME_DIR)
+            val variables = mapOf(RUNTIME to runtimeDir)
 
             endpointsOf(OperatingSystem.MacOs, variables) {
                 indices = 0..0
                 isFlatpakEnabled = false
                 isSnapEnabled = false
-            } shouldContainExactly listOf(socket("/run/user/1000/discord-ipc-0"), socket(FALLBACK))
+            } shouldContainExactly sockets("$runtimeDir/discord-ipc-0", FALLBACK)
         }
 
         test("skips blank, relative and unreadable folders and duplicates") {
@@ -88,14 +95,14 @@ class DiscordEndpointsTest : FunSpec({
             )
 
             endpointsOf(OperatingSystem.Linux, variables) { indices = 0..0 } shouldContainExactly
-                listOf(socket(FALLBACK))
+                sockets(FALLBACK)
         }
 
         test("skips a socket path that is too long") {
-            val variables = mapOf(TEMPORARY to "/" + "d".repeat(200))
+            val variables = mapOf(TEMPORARY to root + "/" + "d".repeat(200))
 
             endpointsOf(OperatingSystem.Linux, variables) { indices = 0..0 } shouldContainExactly
-                listOf(socket(FALLBACK))
+                sockets(FALLBACK)
         }
     }
 

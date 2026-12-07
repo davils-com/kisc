@@ -19,6 +19,4 @@ package com.davils.kisc.core.internal.session.fixture
 import com.davils.knot.platform.Host
 import com.davils.knot.platform.OperatingSystem
 
-private val unixSystems: Set<OperatingSystem> = setOf(OperatingSystem.Linux, OperatingSystem.MacOs)
-
-internal val isUnixHost: Boolean = Host.current.system.operatingSystem in unixSystems
+internal val isWindowsHost: Boolean = Host.current.system.operatingSystem == OperatingSystem.Windows
