@@ -21,6 +21,7 @@ plugins {
     id("kisc.git-hooks")
     id("kisc.trivy")
     id("kisc.assurance")
+    id("kisc.standards")
     id("kisc.changelog")
     id("kisc.license-header")
 }

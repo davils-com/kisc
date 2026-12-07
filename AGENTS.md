@@ -37,7 +37,7 @@ application adds `com.davils:konnect-ipc-core-windows-x86_64` or `-aarch64` at r
 Nothing is done until it is green: compilation with warnings as errors, Detekt with the Kreate rule set and
 `allRules` over main and test sources, the unit tests, the integration test over a real Unix domain socket, Kover at
 97 % of lines, branches and instructions, the API and semver check, the license header and changelog checks, every
-Trivy scan and the assurance gate. `check` needs the network. The build runs on JDK 25.
+Trivy scan, the standards audit and the assurance gate. `check` needs the network. The build runs on JDK 25.
 
 ## Code rules
 
@@ -79,8 +79,8 @@ The rules of Kore apply unchanged; the most important ones:
   `src/integrationTest/kotlin`. A `fixture` folder holds at least two files.
 - Virtual time through `runTest` and the time source of the test scheduler; `advanceUntilIdle` does not run the
   background scope, so a test lets background work run with a short `delay`.
-- Property tests with adversarial generators for the framing; injection tests with the hostile fragments of
-  `kore-testing` for everything that shows input.
+- Property tests with adversarial generators for the framing and the codec; injection tests with the hostile
+  fragments of `kore-testing` for everything that shows input.
 
 ## Build
 

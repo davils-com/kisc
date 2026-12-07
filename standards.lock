@@ -1,0 +1,120 @@
+{
+    "schemaVersion": 1,
+    "standards": [
+        {
+            "id": "github:discord/discord-api-docs",
+            "reviewedOn": "2026-12-07",
+            "note": "The local RPC of the Discord client: the frame header of opcode and length in little endian, the opcodes, the handshake, SET_ACTIVITY, SUBSCRIBE and the join replies, and the activity limits; kisc follows them and bounds every frame before reading it.",
+            "snapshot": {
+                "title": "discord/discord-api-docs",
+                "revision": "legacy-gamesdk",
+                "published": "2024-08-02",
+                "withdrawn": false,
+                "replacedBy": [],
+                "updatedBy": [],
+                "errata": {}
+            }
+        },
+        {
+            "id": "rfc:3986",
+            "reviewedOn": "2026-12-07",
+            "note": "The http and https URLs of activity buttons and images; kisc checks scheme, length and spaces with a hand-written scanner.",
+            "snapshot": {
+                "title": "Uniform Resource Identifier (URI): Generic Syntax",
+                "status": "INTERNET STANDARD",
+                "published": "January 2005",
+                "withdrawn": false,
+                "replacedBy": [],
+                "updatedBy": [
+                    "RFC7320",
+                    "RFC8820"
+                ],
+                "errata": {
+                    "1783": "REJECTED",
+                    "2033": "HELD",
+                    "2525": "VERIFIED",
+                    "2624": "HELD",
+                    "2717": "REJECTED",
+                    "2933": "HELD",
+                    "3330": "REJECTED",
+                    "4293": "REJECTED",
+                    "4393": "REJECTED",
+                    "4394": "REJECTED",
+                    "4547": "HELD",
+                    "4789": "HELD",
+                    "4942": "HELD",
+                    "5428": "HELD",
+                    "7019": "REJECTED",
+                    "7590": "VERIFIED",
+                    "8442": "REJECTED",
+                    "9147": "REPORTED"
+                }
+            }
+        },
+        {
+            "id": "rfc:8259",
+            "reviewedOn": "2026-12-07",
+            "note": "JSON of every frame payload; kisc writes it with kotlinx-serialization, skips a payload it cannot read and ignores unknown members.",
+            "snapshot": {
+                "title": "The JavaScript Object Notation (JSON) Data Interchange Format",
+                "status": "INTERNET STANDARD",
+                "published": "December 2017",
+                "withdrawn": false,
+                "replacedBy": [],
+                "updatedBy": [],
+                "errata": {
+                    "5210": "VERIFIED",
+                    "5218": "REJECTED",
+                    "5318": "VERIFIED",
+                    "5853": "REJECTED",
+                    "6208": "REJECTED",
+                    "7307": "REJECTED",
+                    "7383": "VERIFIED",
+                    "7600": "VERIFIED",
+                    "7603": "VERIFIED",
+                    "7617": "REJECTED",
+                    "7650": "HELD",
+                    "7673": "REJECTED",
+                    "8438": "HELD",
+                    "8622": "REJECTED",
+                    "8874": "REJECTED",
+                    "9095": "HELD"
+                }
+            }
+        },
+        {
+            "id": "rfc:9562",
+            "reviewedOn": "2026-12-07",
+            "note": "UUID version 7 of Kore as the nonces that pair each command with its response.",
+            "snapshot": {
+                "title": "Universally Unique IDentifiers (UUIDs)",
+                "status": "PROPOSED STANDARD",
+                "published": "May 2024",
+                "withdrawn": false,
+                "replacedBy": [],
+                "updatedBy": [],
+                "errata": {
+                    "7929": "VERIFIED",
+                    "7931": "REPORTED",
+                    "7955": "VERIFIED",
+                    "7958": "VERIFIED",
+                    "8288": "VERIFIED",
+                    "8695": "VERIFIED"
+                }
+            }
+        },
+        {
+            "id": "unicode:ucd",
+            "reviewedOn": "2026-12-07",
+            "note": "Control, format and bidirectional characters of user names, activity texts and error messages are escaped through Kore wherever they are shown.",
+            "snapshot": {
+                "title": "Unicode Character Database",
+                "revision": "18.0.0",
+                "withdrawn": false,
+                "replacedBy": [],
+                "updatedBy": [],
+                "errata": {}
+            }
+        }
+    ]
+}
