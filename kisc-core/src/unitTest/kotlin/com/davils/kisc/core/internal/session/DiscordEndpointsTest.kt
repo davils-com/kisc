@@ -18,6 +18,7 @@ package com.davils.kisc.core.internal.session
 
 import com.davils.kisc.core.discovery.DiscoveryBuilder
 import com.davils.kisc.core.internal.session.fixture.MapEnvironment
+import com.davils.kisc.core.internal.session.fixture.isUnixHost
 import com.davils.knot.platform.OperatingSystem
 import com.davils.konnect.ipc.core.address.IpcAddress
 import io.kotest.core.spec.style.FunSpec
@@ -28,7 +29,7 @@ import kotlin.io.path.Path
 private const val RUNTIME: String = "XDG_RUNTIME_DIR"
 private const val RUNTIME_DIR: String = "/run/user/1000"
 private const val TEMPORARY: String = "TMPDIR"
-private val fallback: IpcAddress = IpcAddress.UnixSocket(Path("/tmp/discord-ipc-0"))
+private const val FALLBACK: String = "/tmp/discord-ipc-0"
 
 private fun endpointsOf(
     system: OperatingSystem?,
@@ -55,7 +56,7 @@ class DiscordEndpointsTest : FunSpec({
         }
     }
 
-    context("unix") {
+    context("unix").config(enabledIf = { isUnixHost }) {
         test("tries the runtime folder, its sandboxes, the temporary folders and /tmp") {
             val variables = mapOf(RUNTIME to RUNTIME_DIR, TEMPORARY to "/var/tmp")
 
@@ -64,7 +65,7 @@ class DiscordEndpointsTest : FunSpec({
                 socket("/run/user/1000/app/com.discordapp.Discord/discord-ipc-0"),
                 socket("/run/user/1000/snap.discord/discord-ipc-0"),
                 socket("/var/tmp/discord-ipc-0"),
-                fallback,
+                socket(FALLBACK),
             )
         }
 
@@ -75,7 +76,7 @@ class DiscordEndpointsTest : FunSpec({
                 indices = 0..0
                 isFlatpakEnabled = false
                 isSnapEnabled = false
-            } shouldContainExactly listOf(socket("/run/user/1000/discord-ipc-0"), fallback)
+            } shouldContainExactly listOf(socket("/run/user/1000/discord-ipc-0"), socket(FALLBACK))
         }
 
         test("skips blank, relative and unreadable folders and duplicates") {
@@ -87,14 +88,14 @@ class DiscordEndpointsTest : FunSpec({
             )
 
             endpointsOf(OperatingSystem.Linux, variables) { indices = 0..0 } shouldContainExactly
-                listOf(fallback)
+                listOf(socket(FALLBACK))
         }
 
         test("skips a socket path that is too long") {
             val variables = mapOf(TEMPORARY to "/" + "d".repeat(200))
 
             endpointsOf(OperatingSystem.Linux, variables) { indices = 0..0 } shouldContainExactly
-                listOf(fallback)
+                listOf(socket(FALLBACK))
         }
     }
 
